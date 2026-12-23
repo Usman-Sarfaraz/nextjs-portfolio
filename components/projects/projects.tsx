@@ -11,14 +11,12 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { useReducedMotion } from "@/lib/motion";
 import styles from "./projects.module.css";
 
-const STACK = ["Nuxt", "Tailwind CSS", "GSAP", "Nuxt UI"] as const;
-
 const PROJECTS = [
-  { id: "acrylica", role: "Frontend", stack: STACK, name: "Acrylica", category: "Branding & signage", description: "A website showcasing signage, printing, and brand production services.", url: "https://acrylica-zeta.vercel.app/" },
-  { id: "bitlogicx", role: "Full stack", stack: STACK, name: "Bitlogicx", category: "Our company · Software & AI", description: "Our company website showcasing custom software development, AI solutions, and digital products.", url: "https://bitlogicx.com/" },
-  { id: "ai-export", role: "Frontend", stack: STACK, name: "AI Export", category: "AI consulting", description: "A website introducing AI consulting services, products, and adoption programmes.", url: "https://ai-export.vercel.app/" },
-  { id: "psi-algebra", role: "Frontend", stack: STACK, name: "PSI Algebra", category: "Privacy, security & AI", description: "A website presenting privacy, cybersecurity, and AI advisory services.", url: "https://psi-algebra.vercel.app/" },
-  { id: "cleovici", role: "Frontend", stack: STACK, name: "Cleovici", category: "Fintech consulting", description: "A website for fintech consulting, financial services, and compliance expertise.", url: "https://cleovici.vercel.app/" },
+  { id: "acrylica", role: "Frontend", stack: ["Nuxt", "Tailwind CSS", "Nuxt UI", "Motion-v"], name: "Acrylica", category: "Branding & signage", description: "Built the services site, filterable project gallery, and enquiry flow for a signage studio.", url: "https://acrylica-zeta.vercel.app/" },
+  { id: "bitlogicx", role: "Full stack", stack: ["Nuxt", "Nuxt UI", "Drizzle ORM", "MySQL"], name: "Bitlogicx", category: "Our company · Software & AI", description: "Built the company site and admin platform for services, products, careers, and case studies.", url: "https://bitlogicx.com/" },
+  { id: "ai-export", role: "Frontend", stack: ["Nuxt", "Tailwind CSS"], name: "AI Export", category: "AI consulting", description: "Built an AI consulting site with service, industry, product, and pricing pages.", url: "https://ai-export.vercel.app/" },
+  { id: "psi-algebra", role: "Full stack", stack: ["Nuxt", "Nuxt UI", "i18n", "GSAP"], name: "PSI Algebra", category: "Privacy, security & AI", description: "Built a multilingual consulting site with service plans and a content management dashboard.", url: "https://psi-algebra.vercel.app/" },
+  { id: "cleovici", role: "Full stack", stack: ["Nuxt", "i18n", "PostgreSQL", "GSAP"], name: "Cleovici", category: "Fintech consulting", description: "Built a multilingual fintech site with product pages, plans, and an admin dashboard.", url: "https://cleovici.vercel.app/" },
 ] as const;
 
 // The gallery pins and slides only where there is room for it; elsewhere CSS shows a list.
