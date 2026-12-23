@@ -35,7 +35,7 @@ export function Hero(): ReactNode {
               </span>
             </h1>
             <p className="mt-6 max-w-[42ch] text-base leading-relaxed text-current/70 sm:text-lg">
-              I&rsquo;m {profile.shortName}. I bring design and development together to build websites that feel as good as they work.
+              I&rsquo;m {profile.shortName}. I bring design and development together to build websites, dashboards, and real-time apps that simplify complex workflows.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href={`mailto:${profile.email}`} className="focus-ring group inline-flex items-center gap-4 rounded-full bg-white px-6 py-3.5 text-sm font-medium text-black transition-all duration-300 hover:bg-[#162022] hover:text-white hover:shadow-xl motion-safe:hover:-translate-y-1 motion-safe:active:scale-95 motion-reduce:transition-none sm:text-base">
