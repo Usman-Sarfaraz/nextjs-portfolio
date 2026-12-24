@@ -4,20 +4,17 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ShinyText from "@/components/react-bits/ShinyText";
 import { useEffect, useRef, useState, type FocusEvent } from "react";
-import { ProjectPreview } from "./project-preview";
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 import { TitleReveal } from "@/components/ui/title-reveal";
 import { SectionHeader } from "@/components/ui/section-header";
 import { useReducedMotion } from "@/lib/motion";
+import { workProjects } from "@/lib/work";
+import thumbs from "@/lib/project-thumbs.json";
 import styles from "./projects.module.css";
 
-const PROJECTS = [
-  { id: "acrylica", role: "Frontend", stack: ["Nuxt", "Tailwind CSS", "Nuxt UI", "Motion-v"], name: "Acrylica", category: "Branding & signage", description: "Built the services site, filterable project gallery, and enquiry flow for a signage studio.", url: "https://acrylica-zeta.vercel.app/" },
-  { id: "bitlogicx", role: "Full stack", stack: ["Nuxt", "Nuxt UI", "Drizzle ORM", "MySQL"], name: "Bitlogicx", category: "Our company · Software & AI", description: "Built the company site and admin platform for services, products, careers, and case studies.", url: "https://bitlogicx.com/" },
-  { id: "ai-export", role: "Frontend", stack: ["Nuxt", "Tailwind CSS"], name: "AI Export", category: "AI consulting", description: "Built an AI consulting site with service, industry, product, and pricing pages.", url: "https://ai-export.vercel.app/" },
-  { id: "psi-algebra", role: "Full stack", stack: ["Nuxt", "Nuxt UI", "i18n", "GSAP"], name: "PSI Algebra", category: "Privacy, security & AI", description: "Built a multilingual consulting site with service plans and a content management dashboard.", url: "https://psi-algebra.vercel.app/" },
-  { id: "cleovici", role: "Full stack", stack: ["Nuxt", "i18n", "PostgreSQL", "GSAP"], name: "Cleovici", category: "Fintech consulting", description: "Built a multilingual fintech site with product pages, plans, and an admin dashboard.", url: "https://cleovici.vercel.app/" },
-] as const;
+const PROJECTS = workProjects;
 
 // The gallery pins and slides only where there is room for it; elsewhere CSS shows a list.
 const PIN_QUERY = "(min-width: 768px) and (min-height: 560px)";
@@ -70,8 +67,11 @@ export function Projects({ withHeadline = false }: ProjectsProps) {
         railEl.style.height = `${window.innerHeight + distance()}px`;
         // On tall screens the centred cards would leave a big gap under the heading, so the rail
         // tucks up under it: the cards always start HEADING_GAP below the heading's rule.
-        railEl.style.marginTop = "0px";
-        const cardTop = trackEl.getBoundingClientRect().top - railEl.getBoundingClientRect().top;
+        // Measure the track against the sticky stage, not the rail: the stage is the rail's first
+        // child, and the two move together, so this stays the same while pinned. Measuring
+        // against the rail adds the sticky shift, and a refresh mid-scroll (image load, resize)
+        // would then drag the rail hundreds of pixels up over the hero and pin it early.
+        const cardTop = trackEl.getBoundingClientRect().top - trackEl.parentElement!.getBoundingClientRect().top;
         railEl.style.marginTop = `${-Math.max(0, cardTop - HEADING_GAP)}px`;
       };
       measure();
@@ -118,8 +118,8 @@ export function Projects({ withHeadline = false }: ProjectsProps) {
         <SectionHeader
           title={<TitleReveal>Shipped <em><ShinyText text="work." speed={2.5} delay={1} color="var(--accent)" shineColor="var(--accent-shine)" className="heading-shine" /></em></TitleReveal>}
           count={PROJECTS.length}
-          countLabel="live projects"
-          note={<>Real websites. Thoughtful interfaces.<br />Explore the work, then see it in action.</>}
+          countLabel="selected projects"
+          note={<>Websites and platforms, built for real use.<br />Explore the work behind each one.</>}
         />
       )}
       <div ref={rail} className={styles.rail}>
@@ -127,19 +127,24 @@ export function Projects({ withHeadline = false }: ProjectsProps) {
           <div ref={track} className={styles.track}>
             {PROJECTS.map((project) => (
               <article key={project.id} id={`project-${project.id}`} aria-labelledby={`title-${project.id}`} className={styles.panel} onFocusCapture={bringIntoView}>
-                <ProjectPreview project={project} />
+                <Link href={`/work/${project.id}`} className={styles.staticPreview} aria-label={`Read ${project.name} case study`}>
+                  <Image src={thumbs[project.id as keyof typeof thumbs] ?? project.image} alt={`${project.imageAlt}, on desktop and mobile`} width={2880} height={1496} className={styles.staticImage} sizes="(max-width: 767px) 100vw, 920px" />
+                </Link>
                 <div className={styles.meta}>
                   <div>
                     <p className={styles.category}>{project.category}<span className={styles.role}>{project.role}</span></p>
-                    <h3 id={`title-${project.id}`} className={styles.name}>{project.name}</h3>
+                    <h3 id={`title-${project.id}`} className={styles.name}><Link href={`/work/${project.id}`}>{project.name}</Link></h3>
                     <p className={styles.description}>{project.description}</p>
                     <ul className={styles.tags} aria-label={`${project.name} tech stack`}>
                       {project.stack.map((tool) => <li key={tool}>{tool}</li>)}
                     </ul>
                   </div>
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.visit}>
-                    Visit website <ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
-                  </a>
+                  <div className={styles.actions}>
+                    <Link href={`/work/${project.id}`} className={styles.caseLink}>Read case study <ArrowUpRight size={18} aria-hidden="true" /></Link>
+                    {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" className={styles.visit}>
+                      Visit website <ArrowUpRight size={18} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span>
+                    </a>}
+                  </div>
                 </div>
               </article>
             ))}

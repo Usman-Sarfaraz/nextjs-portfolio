@@ -1,0 +1,158 @@
+/* Case study: the work leads, then the story reads like an article, then one emerald chapter for the result. */
+.page {
+  --panel-surface: #e9eeeb;
+  --panel-border: #d4ddd7;
+  --chapter: #123b2f;
+  --chapter-ink: #a7f3d0;
+  --chapter-text: #d9efe5;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 112px 64px 0;
+  color: var(--foreground);
+}
+:global(.dark) .page { --panel-surface: #18221d; --panel-border: #2c3a33; }
+.page ::selection { background: color-mix(in srgb, var(--accent-shine) 45%, transparent); color: var(--foreground); }
+.page a:focus-visible, .browserView:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+
+/* ---- Top line --------------------------------------------------------- */
+.topline { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--section-rule); font-size: 13px; }
+.topline > :last-child { justify-self: end; }
+.back { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; color: var(--foreground); text-decoration: none; }
+.back svg { transition: transform 300ms cubic-bezier(.22,1,.36,1); }
+.back:hover { color: var(--accent); }
+.back:first-child:hover svg { transform: translateX(-3px); }
+.back:last-child:hover svg { transform: translateX(3px); }
+.count { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+/* ---- Hero ------------------------------------------------------------- */
+.hero { padding: clamp(56px, 7vw, 104px) 0 clamp(40px, 5vw, 64px); }
+.hero h1 { margin: 0; font-weight: 400; }
+.name { display: block; font-family: var(--font-heading); font-size: clamp(56px, 8.4vw, 96px); line-height: .98; letter-spacing: -.04em; text-wrap: balance; overflow-wrap: anywhere; }
+.promise { display: block; max-width: 24ch; margin-top: clamp(14px, 1.6vw, 22px); color: var(--foreground); font-family: var(--font-serif); font-size: clamp(28px, 3.6vw, 52px); font-style: italic; line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+
+.facts { display: grid; grid-template-columns: 1.3fr 1fr 1.3fr 1fr; gap: 28px; margin: clamp(44px, 5vw, 72px) 0 0; }
+.facts > div { min-width: 0; padding-top: 14px; border-top: 1px solid var(--section-rule); }
+.facts dt { margin-bottom: 6px; color: var(--text-secondary); font-size: 12px; }
+.facts dd { margin: 0; font-size: 15px; line-height: 1.5; }
+.inlineLink { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.inlineLink svg { transition: transform 250ms cubic-bezier(.22,1,.36,1); }
+.inlineLink:hover svg { transform: translate(2px, -2px); }
+
+/* ---- Feature: the same laptop-and-phone composition as the gallery card, at full width. */
+.feature { margin: 0; overflow: hidden; border-radius: 20px; background: var(--chapter); box-shadow: 0 40px 80px -48px rgb(4 18 13 / 55%); }
+.feature img { display: block; width: 100%; height: auto; }
+
+/* ---- Overview: an article opening, no heading on show. --------------- */
+.overview { padding: clamp(80px, 10vw, 152px) 0 clamp(64px, 8vw, 120px); }
+.overview p { max-width: 34ch; margin: 0 0 0 auto; width: min(100%, 860px); font-family: var(--font-heading); font-size: clamp(24px, 2.7vw, 38px); line-height: 1.32; letter-spacing: -.02em; text-wrap: pretty; }
+
+/* ---- Challenge and approach: one pair, two tones. ---------------------- */
+.brief { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.brief article { padding: clamp(32px, 4vw, 56px); border-radius: 20px; }
+.brief h2 { margin: 0 0 clamp(40px, 6vw, 96px); font-family: var(--font-heading); font-size: clamp(26px, 2.4vw, 34px); font-weight: 400; line-height: 1.1; letter-spacing: -.025em; }
+.brief p { max-width: 46ch; margin: 0; font-size: 17px; line-height: 1.7; }
+.challenge { background: var(--panel-surface); border: 1px solid var(--panel-border); }
+.challenge p { color: var(--text-secondary); }
+.approach { background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent); }
+.approach h2 { color: var(--accent); }
+
+/* ---- What I worked on: the heading holds while the list reads past it. */
+.contribution { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 120px); align-items: start; padding: clamp(96px, 11vw, 160px) 0; }
+.contributionHead { position: sticky; top: 120px; }
+.contributionHead h2 { margin: 0; font-family: var(--font-heading); font-size: var(--section-heading-size); font-weight: 400; line-height: var(--section-heading-leading); letter-spacing: var(--section-heading-tracking); }
+.contributionHead p { margin: 18px 0 0; color: var(--text-secondary); font-size: 15px; }
+.contributionList { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--section-rule); }
+.contributionList li { padding: clamp(28px, 3vw, 40px) 0; border-bottom: 1px solid var(--section-rule); }
+.contributionList h3 { margin: 0; font-family: var(--font-heading); font-size: clamp(24px, 2.2vw, 32px); font-weight: 400; line-height: 1.15; letter-spacing: -.025em; }
+.contributionList p { max-width: 54ch; margin: 12px 0 0; color: var(--text-secondary); font-size: 16px; line-height: 1.7; }
+
+/* ---- Full page in a browser window that scrolls inside. -------------- */
+.browse { max-width: 1100px; margin: 0 auto clamp(96px, 11vw, 160px); }
+.browser { overflow: hidden; border-radius: 14px; background: #1d1f21; box-shadow: 0 0 0 1px var(--section-rule), 0 50px 90px -50px rgb(4 18 13 / 50%); }
+.browserBar { display: grid; grid-template-columns: 1fr minmax(0, 360px) 1fr; align-items: center; gap: 12px; height: 40px; padding: 0 16px; border-bottom: 1px solid #2b2d30; }
+.lights { display: flex; gap: 8px; }
+.lights i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+.lights i:nth-child(2) { background: #febc2e; }
+.lights i:nth-child(3) { background: #28c840; }
+.address { display: flex; align-items: center; justify-content: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 7px; background: #2b2d30; color: #c9cbd0; font-size: 12px; white-space: nowrap; overflow: hidden; }
+.address svg { flex: none; color: #9a9ca3; }
+.browserView { height: min(72svh, 760px); overflow-y: auto; overscroll-behavior: contain; background: #fff; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent) 55%, transparent) transparent; }
+.fullPage { display: block; width: 100%; height: auto; }
+.browse figcaption { padding-top: 14px; color: var(--text-secondary); font-size: 13px; }
+
+/* ---- Result: the page's one emerald chapter. -------------------------- */
+.result { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); column-gap: clamp(32px, 6vw, 120px); row-gap: 40px; padding: clamp(56px, 7vw, 104px) clamp(32px, 6vw, 96px); border-radius: 24px; background: var(--chapter); color: var(--chapter-text); }
+.result h2 { margin: 0; color: var(--chapter-ink); font-family: var(--font-heading); font-size: var(--section-heading-size); font-weight: 400; line-height: var(--section-heading-leading); letter-spacing: var(--section-heading-tracking); }
+.result > p { max-width: 40ch; margin: 0; font-family: var(--font-heading); font-size: clamp(22px, 2.3vw, 32px); line-height: 1.38; letter-spacing: -.015em; color: #f2fbf6; }
+.figures { grid-column: 2; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 8px 0 0; }
+.figures > div { display: flex; flex-direction: column-reverse; gap: 8px; padding-top: 16px; border-top: 1px solid rgb(167 243 208 / 28%); }
+.figures dt { color: var(--chapter-text); font-size: 13px; }
+.figures dd { margin: 0; color: var(--chapter-ink); font-family: var(--font-heading); font-size: clamp(34px, 3.6vw, 52px); line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.resultLink { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border: 1px solid rgb(167 243 208 / 45%); border-radius: 999px; color: var(--chapter-ink); font-size: 14px; text-decoration: none; transition: background 250ms, color 250ms; }
+.resultLink:hover { background: var(--chapter-ink); color: var(--chapter); }
+.resultLink:focus-visible { outline-color: var(--chapter-ink) !important; }
+
+/* ---- Next project: a card that previews where it goes. ---------------- */
+.next { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); align-items: center; gap: clamp(32px, 5vw, 80px); margin-top: clamp(80px, 9vw, 128px); padding: clamp(24px, 3vw, 40px); border: 1px solid var(--panel-border); border-radius: 24px; background: var(--panel-surface); color: var(--foreground); text-decoration: none; transition: border-color 300ms; }
+.nextCopy { display: grid; gap: 14px; padding-left: clamp(0px, 2vw, 24px); }
+.nextLabel { color: var(--text-secondary); font-size: 13px; }
+.nextName { font-family: var(--font-heading); font-size: clamp(40px, 5.4vw, 76px); line-height: 1; letter-spacing: -.04em; transition: color 300ms; }
+.nextMeta { display: inline-flex; align-items: center; gap: 12px; color: var(--accent); font-size: 14px; }
+.nextMeta svg { transition: transform 350ms cubic-bezier(.22,1,.36,1); }
+.nextImage { overflow: hidden; border-radius: 14px; box-shadow: 0 30px 60px -40px rgb(4 18 13 / 55%); }
+.nextImage img { display: block; width: 100%; height: auto; transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+.next:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.next:hover .nextName { color: var(--accent); }
+.next:hover .nextMeta svg { transform: translateX(6px); }
+.next:hover .nextImage img { transform: scale(1.035); }
+
+/* ---- Closing ---------------------------------------------------------- */
+.closing { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 64px 0 96px; }
+.closing p { margin: 0; color: var(--text-secondary); }
+.closing a { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--foreground); color: var(--background); text-decoration: none; transition: background 250ms, color 250ms; }
+.closing a svg { transition: transform 250ms cubic-bezier(.22,1,.36,1); }
+.closing a:hover { background: var(--accent); color: #fff; }
+.closing a:hover svg { transform: translate(3px, -3px); }
+:global(.dark) .closing a:hover { color: #04120d; }
+
+/* ---- Tablet ----------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .page { padding: 112px 32px 0; }
+  .facts { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+  .contribution, .result { grid-template-columns: minmax(0, 1fr); }
+  .contributionHead { position: static; }
+  .figures, .resultLink { grid-column: auto; }
+  .next { grid-template-columns: minmax(0, 1fr); }
+  .nextCopy { padding-left: 0; }
+}
+
+/* ---- Phone: one reading column. ---------------------------------------- */
+@media (max-width: 767px) {
+  .page { padding: 120px 20px 0; }
+  .topline { grid-template-columns: 1fr 1fr; }
+  .count { display: none; }
+  .name { font-size: clamp(44px, 13vw, 64px); }
+  .promise { font-size: clamp(24px, 7vw, 32px); }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .facts > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 12px 0; }
+  .facts dt { margin: 0; }
+  .feature { border-radius: 14px; }
+  .overview p { margin: 0; font-size: clamp(22px, 6vw, 26px); }
+  .brief { grid-template-columns: minmax(0, 1fr); }
+  .brief article { border-radius: 16px; padding: 28px 24px; }
+  .brief h2 { margin-bottom: 28px; }
+  .brief p { font-size: 16px; }
+  .browserView { height: 64svh; }
+  .browserBar { height: 34px; padding: 0 12px; grid-template-columns: auto minmax(0, 1fr); }
+  .lights i { width: 9px; height: 9px; }
+  .result { border-radius: 18px; padding: 44px 24px; row-gap: 28px; }
+  .figures { grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 20px 16px; }
+  .figures dd { font-size: clamp(28px, 8vw, 38px); }
+  .next { border-radius: 18px; padding: 20px; }
+  .closing { flex-direction: column; align-items: flex-start; padding: 52px 0 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back svg, .inlineLink svg, .nextMeta svg, .nextImage img, .closing a svg { transition: none; }
+  .back:hover svg, .inlineLink:hover svg, .next:hover .nextMeta svg, .next:hover .nextImage img, .closing a:hover svg { transform: none; }
+}
